@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wordpress-editor-mcp"
+version = "0.4.0"
+description = "Lokaler WordPress-MCP-Server für eine fest konfigurierte HTTPS-Domain"
+license = "MIT"
+license-files = ["LICENSE"]
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=1.12,<2",
+    "keyring>=25,<26",
+    "Pillow>=11.3",
+]
+
+[tool.setuptools]
+packages = ["wordpress_editor_mcp"]
+package-dir = {wordpress_editor_mcp = "server"}
+
+[tool.ruff]
+target-version = "py311"
+exclude = [".venv", "build", "dist"]
+
+[tool.ruff.lint]
+select = ["F63", "F7", "F82"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
